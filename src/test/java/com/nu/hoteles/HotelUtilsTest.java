@@ -16,18 +16,29 @@ public class HotelUtilsTest {
 	// Test: Agregar un hotel nuevo
 	@Test
 	void testAgregarHotelNuevo() {
-		Hotel nuevo = new Hotel(10, "Hotel Test", "Rosario", 200.0);
+		// No pasamos el ID, ya que se genera automáticamente
+		Hotel nuevo = new Hotel(0, "Hotel Test", "Rosario", 200.0);
+
 		Hotel resultado = utils.agregarHotel(nuevo);
-		assertNotNull(resultado); // se debe agregar correctamente
+
+		assertNotNull(resultado, "El hotel debería haberse agregado correctamente");
 		assertEquals("Hotel Test", resultado.getNombre());
+		assertTrue(resultado.getId() > 0, "El ID debe asignarse automáticamente");
 	}
 
-	// Test: Intentar agregar un hotel con ID repetido
+	// Test: Intentar agregar un hotel duplicado (mismo nombre y ciudad)
 	@Test
 	void testAgregarHotelDuplicado() {
-		Hotel duplicado = new Hotel(1, "Hotel Repetido", "Buenos Aires", 300.0);
+		// Primero agregamos un hotel válido
+		Hotel original = new Hotel(0, "Hotel Repetido", "Buenos Aires", 300.0);
+		utils.agregarHotel(original);
+
+		// Intentamos agregar otro hotel con mismo nombre y ciudad
+		Hotel duplicado = new Hotel(0, "Hotel Repetido", "Buenos Aires", 400.0);
 		Hotel resultado = utils.agregarHotel(duplicado);
-		assertNull(resultado); // debe devolver null porque el ID ya existe
+
+		// Debe devolver null porque ya existe uno igual
+		assertNull(resultado, "No debe permitir agregar un hotel duplicado (nombre + ciudad)");
 	}
 
 	// Test: Actualizar los datos de un hotel existente

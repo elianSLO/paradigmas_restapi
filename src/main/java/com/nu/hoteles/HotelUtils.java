@@ -25,14 +25,34 @@ public class HotelUtils {
 		return null;
 	}
 
-	public Hotel agregarHotel(Hotel nuevo) {
-		// Usa el método buscarPorId() para ver si ya existe un hotel con ese ID
-		if (buscarPorId(nuevo.getId()) != null) {
-			return null; // Ya existe un hotel con ese ID entonces no lo agrega
+	/*
+	 * public Hotel agregarHotel(Hotel nuevo) { // Usa el método buscarPorId() para
+	 * ver si ya existe un hotel con ese ID if (buscarPorId(nuevo.getId()) != null)
+	 * { return null; // Ya existe un hotel con ese ID entonces no lo agrega }
+	 * 
+	 * hoteles.add(nuevo); return nuevo; }
+	 */
+
+	public Hotel agregarHotel(Hotel hotel) {
+		// Si el hotel o sus datos minimos son nulos, devolver null
+		if (hotel == null || hotel.getNombre() == null || hotel.getCiudad() == null || hotel.getPrecio() <= 0) {
+			return null;
 		}
 
-		hoteles.add(nuevo);
-		return nuevo;
+		// Generar ID automaticamente
+		int nuevoId = hoteles.size() + 1;
+		hotel.setId(nuevoId);
+
+		// Verificar que no haya otro con el mismo nombre y ciudad
+		for (Hotel h : hoteles) {
+			if (h.getNombre().equalsIgnoreCase(hotel.getNombre())
+					&& h.getCiudad().equalsIgnoreCase(hotel.getCiudad())) {
+				return null; // Ya existe un hotel igual
+			}
+		}
+
+		hoteles.add(hotel);
+		return hotel;
 	}
 
 	public Hotel actualizarHotel(int id, Hotel datosNuevos) {
