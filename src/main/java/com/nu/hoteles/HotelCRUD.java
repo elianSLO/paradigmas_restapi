@@ -30,7 +30,20 @@ public class HotelCRUD {
 		// Agrega un nuevo hotel
 		post("/api/hoteles", (req, res) -> {
 			Hotel nuevo = gson.fromJson(req.body(), Hotel.class);
-			servicio.agregarHotel(nuevo);
+
+			// Validar que estén todos los datos obligatorios
+			if (nuevo.getId() <= 0 || nuevo.getNombre() == null || nuevo.getCiudad() == null
+					|| nuevo.getPrecio() <= 0) {
+				res.status(400);
+				return "{\"error\":\"Faltan datos del hotel\"}";
+			}
+
+			// Intentar agregar (HotelUtils devuelve null si ya existe)
+			if (servicio.agregarHotel(nuevo) == null) {
+				res.status(409);
+				return "{\"error\":\"Ya existe un hotel con ese ID\"}";
+			}
+
 			res.status(201);
 			return gson.toJson(nuevo);
 		});
